@@ -27,7 +27,7 @@
     }).join('');
 
     navbarRoot.innerHTML = '<nav class="navbar" aria-label="Navigasi utama">' +
-      '<a class="navbar-brand" href="index.html">Stack &amp; Queue Arena</a>' +
+      '<a class="navbar-brand" href="index.html"><img class="navbar-logo" src="assets/image.png" alt=""> <span>Stack &amp; Queue Arena</span></a>' +
       '<div class="navbar-menu">' + menuItems + '</div>' +
       '</nav>';
   }

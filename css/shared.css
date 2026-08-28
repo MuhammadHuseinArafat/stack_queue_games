@@ -51,12 +51,21 @@ a {
 }
 
 .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   color: #fff;
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.navbar-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
 }
 
 .navbar-menu {
@@ -354,6 +363,12 @@ a {
   font-size: 0.85rem;
   padding: 20px 0 28px;
   text-align: center;
+}
+
+.copyright {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.76rem;
 }
 
 @media (max-width: 760px) {
