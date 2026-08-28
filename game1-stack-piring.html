@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Game edukasi Stack LIFO dengan tumpukan piring.">
+  <title>Tumpukan Piring | Stack &amp; Queue Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/game1.css">
+  <script src="js/shared.js" defer></script>
+  <script src="js/game1.js" defer></script>
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="game-page page-shell">
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">Game 01 · Level Dasar</p>
+        <h1>Tumpukan Piring</h1>
+        <p>Susun dan ambil piring untuk melihat aturan Stack: yang terakhir masuk, pertama keluar.</p>
+      </div>
+      <div class="lifo-chip" aria-label="Aturan Stack: Last In, First Out"><strong>LIFO</strong><span>Last In, First Out</span></div>
+    </header>
+
+    <section class="practice-layout" aria-labelledby="practice-title">
+      <div class="practice-panel panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Arena latihan</p><h2 id="practice-title">Bangun tumpukanmu</h2></div>
+          <div class="plate-counter"><span id="plate-count">0</span><span>/ 8 piring</span></div>
+        </div>
+        <div class="stack-stage" id="stack-stage" aria-live="polite" aria-label="Tumpukan piring kosong">
+          <p class="empty-stack" id="empty-stack">Belum ada piring.<br>Tambahkan satu untuk mulai.</p>
+        </div>
+        <p class="stack-message" id="stack-message" role="status">Piring hanya bisa diambil dari paling atas.</p>
+        <div class="action-row">
+          <button class="game-button button-push" id="push-button" type="button">+ Tambah Piring</button>
+          <button class="game-button button-pop" id="pop-button" type="button">− Ambil Piring</button>
+        </div>
+      </div>
+
+      <aside class="code-panel panel" aria-label="Pseudocode Stack">
+        <div class="panel-heading"><div><p class="eyebrow">Pseudocode</p><h2>Operasi Stack</h2></div><span class="code-badge">LIFO</span></div>
+        <pre class="code-block"><code><span class="code-line" id="code-push">push(piring)</span>
+<span class="code-line" id="code-pop">pop()</span></code></pre>
+        <p class="code-note">Baris oranye menunjukkan operasi yang sedang berjalan.</p>
+      </aside>
+    </section>
+
+    <section class="quiz-section" id="quiz-section" aria-labelledby="quiz-title">
+      <div class="quiz-heading">
+        <div><p class="eyebrow">Misi akhir</p><h2 id="quiz-title">Prediksi isi tumpukan</h2></div>
+        <span class="quiz-score" id="quiz-score">0 / 3 benar</span>
+      </div>
+      <p class="quiz-intro">Baca operasi dari atas ke bawah. Ingat, <strong>pop()</strong> selalu mengambil item paling atas.</p>
+      <div id="quiz-list"></div>
+      <div class="quiz-finish" id="quiz-finish" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer page-shell">Stack &amp; Queue Arena · Latihan Stack LIFO</footer>
+</body>
+</html>

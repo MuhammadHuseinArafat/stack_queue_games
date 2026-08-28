@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stack & Queue Arena, mini-game Informatika untuk siswa SMA Kelas X.">
+  <title>Stack &amp; Queue Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shared.css">
+  <script src="js/shared.js" defer></script>
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main>
+    <div class="page-shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Informatika · Kelas X</p>
+          <h1 id="hero-title">Stack &amp; Queue Arena</h1>
+          <p class="hero-copy">Jelajahi cara kerja Stack (LIFO) dan Queue (FIFO) lewat tantangan singkat yang seru dan mudah dipahami.</p>
+          <div class="score-panel" aria-live="polite">
+            <strong id="total-score">Skor Total: 0 dari 0</strong>
+            <span>progress-mu</span>
+          </div>
+        </div>
+
+        <div class="diagram" role="img" aria-label="Diagram sederhana Stack mengambil data dari atas dan Queue melayani data dari depan">
+          <span class="diagram-label stack-label">STACK · LIFO</span>
+          <span class="diagram-label queue-label">QUEUE · FIFO</span>
+          <div class="stack-shape">
+            <div class="block">data C</div>
+            <div class="block">data B</div>
+            <div class="block">data A</div>
+          </div>
+          <div class="queue-shape">
+            <div class="block">A</div>
+            <div class="block">B</div>
+            <div class="block">C</div>
+          </div>
+          <span class="diagram-arrow stack-arrow">ambil ↑</span>
+          <span class="diagram-arrow queue-arrow">depan →</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="games-title">
+        <div class="section-heading">
+          <h2 id="games-title">Pilih tantanganmu</h2>
+          <p>Mulai dari dasar, lalu naikkan level.</p>
+        </div>
+        <div class="game-grid">
+          <article class="game-card">
+            <div>
+              <div class="card-topline"><span class="card-number">01</span><span class="badge badge-difficulty">Dasar</span></div>
+              <h3>Tumpukan Piring</h3>
+              <p>Kenalan sama Stack lewat piring yang cuma bisa diambil dari atas.</p>
+            </div>
+            <div class="badges"><span class="badge badge-status" data-status="game1">Belum Dicoba</span><a class="card-link" href="game1-stack-piring.html">Mainkan →</a></div>
+          </article>
+
+          <article class="game-card">
+            <div>
+              <div class="card-topline"><span class="card-number">02</span><span class="badge badge-difficulty">Dasar</span></div>
+              <h3>Antrian Loket Tiket</h3>
+              <p>Kenalan sama Queue lewat antrian yang dilayani dari depan.</p>
+            </div>
+            <div class="badges"><span class="badge badge-status" data-status="game2">Belum Dicoba</span><a class="card-link" href="game2-queue-loket.html">Mainkan →</a></div>
+          </article>
+
+          <article class="game-card">
+            <div>
+              <div class="card-topline"><span class="card-number">03</span><span class="badge badge-difficulty">Menengah</span></div>
+              <h3>Balap Struktur Data</h3>
+              <p>Lihat langsung bedanya Stack dan Queue dari input yang sama.</p>
+            </div>
+            <div class="badges"><span class="badge badge-status" data-status="game3">Belum Dicoba</span><a class="card-link" href="game3-balap-struktur.html">Mainkan →</a></div>
+          </article>
+
+          <article class="game-card">
+            <div>
+              <div class="card-topline"><span class="card-number">04</span><span class="badge badge-difficulty">Lanjutan</span></div>
+              <h3>Prediksi Output</h3>
+              <p>Uji pemahamanmu: tebak dulu, baru verifikasi jawabanmu.</p>
+            </div>
+            <div class="badges"><span class="badge badge-status" data-status="game4">Belum Dicoba</span><a class="card-link" href="game4-prediksi-output.html">Mainkan →</a></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="site-footer">Belajar struktur data, satu langkah demi satu langkah.</footer>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const progress = window.getProgress();
+      const totals = Object.values(progress).reduce(function (result, game) {
+        result.score += game.score;
+        result.maxScore += game.maxScore;
+        return result;
+      }, { score: 0, maxScore: 0 });
+
+      document.getElementById('total-score').textContent = 'Skor Total: ' + totals.score + ' dari ' + totals.maxScore;
+      document.querySelectorAll('[data-status]').forEach(function (statusElement) {
+        const game = progress[statusElement.dataset.status];
+        if (game.completed) statusElement.textContent = 'Selesai — Skor ' + game.score;
+      });
+    });
+  </script>
+</body>
+</html>

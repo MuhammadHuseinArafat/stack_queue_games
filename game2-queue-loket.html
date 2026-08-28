@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Game edukasi Queue FIFO dengan antrean loket tiket.">
+  <title>Antrian Loket Tiket | Stack &amp; Queue Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/game2.css">
+  <script src="js/shared.js" defer></script>
+  <script src="js/game2.js" defer></script>
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="game-page page-shell">
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">Game 02 · Level Dasar</p>
+        <h1>Antrian Loket Tiket</h1>
+        <p>Kamu petugas loket bioskop, layani penonton sebelum film mulai dalam 60 detik!</p>
+      </div>
+      <div class="timer-box" aria-live="polite"><span class="timer-label">Waktu tersisa</span><strong id="timer">60</strong><span>detik</span></div>
+    </header>
+
+    <section class="queue-layout" aria-labelledby="queue-title">
+      <div class="queue-panel panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Loket bioskop</p><h2 id="queue-title">Layani dari depan</h2></div>
+          <div class="queue-counter"><span id="queue-count">0</span> menunggu</div>
+        </div>
+        <div class="queue-scene" id="queue-scene" aria-live="polite" aria-label="Antrean kosong">
+          <div class="ticket-counter"><span>LOKET</span><strong>🎟</strong></div>
+          <div class="queue-track" id="queue-track">
+            <p class="empty-queue" id="empty-queue">Antrean masih kosong.</p>
+          </div>
+        </div>
+        <p class="queue-message" id="queue-message" role="status">Orang baru datang di belakang antrean.</p>
+        <div class="action-row">
+          <button class="game-button button-arrive" id="arrive-button" type="button">+ Orang Baru Datang</button>
+          <button class="game-button button-serve" id="serve-button" type="button">Layani →</button>
+        </div>
+      </div>
+
+      <aside class="code-panel panel" aria-label="Pseudocode Queue">
+        <div class="panel-heading"><div><p class="eyebrow">Pseudocode</p><h2>Operasi Queue</h2></div><span class="code-badge">FIFO</span></div>
+        <pre class="code-block"><code><span class="code-line" id="code-enqueue">enqueue(orang)</span>
+<span class="code-line" id="code-dequeue">dequeue()</span></code></pre>
+        <p class="code-note">Oranye menandai operasi yang sedang berjalan.</p>
+      </aside>
+    </section>
+
+    <section class="rules-panel" aria-label="Aturan Queue">
+      <span class="rule-icon">FIFO</span>
+      <p><strong>First In, First Out</strong> berarti penonton yang datang lebih dulu harus dilayani lebih dulu.</p>
+    </section>
+
+    <section class="result-screen" id="result-screen" hidden aria-labelledby="result-title">
+      <p class="eyebrow">Permainan selesai</p>
+      <h2 id="result-title">Pertunjukan dimulai!</h2>
+      <p id="result-copy"></p>
+      <button class="game-button button-arrive" id="restart-button" type="button">Main Lagi</button>
+    </section>
+  </main>
+
+  <footer class="site-footer page-shell">Stack &amp; Queue Arena · Latihan Queue FIFO</footer>
+</body>
+</html>

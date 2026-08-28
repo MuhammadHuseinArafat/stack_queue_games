@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Visualisasi perbandingan Stack dan Queue dari input yang sama.">
+  <title>Balap Struktur Data | Stack &amp; Queue Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/game3.css">
+  <script src="js/shared.js" defer></script>
+  <script src="js/game3.js" defer></script>
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="game-page page-shell">
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">Game 03 · Level Menengah</p>
+        <h1>Balap Struktur Data</h1>
+        <p>Satu input, dua aturan. Saksikan bagaimana Stack dan Queue menghasilkan urutan keluar yang berbeda.</p>
+      </div>
+      <div class="race-status" aria-live="polite"><span id="step-label">Siap balapan</span><strong id="step-counter">0 / 10</strong></div>
+    </header>
+
+    <section class="race-controls panel" aria-label="Kontrol balapan">
+      <div class="input-preview"><span class="control-label">Input bersama</span><code id="input-items">A → B → C → D → E</code></div>
+      <div class="control-actions">
+        <button class="game-button button-start" id="start-button" type="button">Mulai Balapan</button>
+        <button class="game-button button-play" id="play-button" type="button" disabled>▶ Play</button>
+        <button class="game-button button-step" id="step-button" type="button" disabled>Step →</button>
+        <fieldset class="speed-control">
+          <legend class="control-label">Kecepatan</legend>
+          <label><input type="radio" name="speed" value="1200"> Lambat</label>
+          <label><input type="radio" name="speed" value="700" checked> Normal</label>
+          <label><input type="radio" name="speed" value="300"> Cepat</label>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="lanes" aria-label="Perbandingan Stack dan Queue">
+      <article class="lane lane-stack">
+        <header class="lane-header"><div><span class="lane-kicker">STACK LANE</span><h2>Stack</h2></div><span class="rule-tag">LIFO</span></header>
+        <p class="lane-hint">Item terakhir masuk keluar lebih dulu.</p>
+        <div class="lane-stage" id="stack-stage" aria-live="polite" aria-label="Stack kosong"><div class="lane-empty">Menunggu balapan dimulai</div></div>
+        <div class="output-box"><span>Urutan keluar:</span><strong id="stack-output">-</strong></div>
+      </article>
+      <article class="lane lane-queue">
+        <header class="lane-header"><div><span class="lane-kicker">QUEUE LANE</span><h2>Queue</h2></div><span class="rule-tag">FIFO</span></header>
+        <p class="lane-hint">Item pertama masuk keluar lebih dulu.</p>
+        <div class="lane-stage" id="queue-stage" aria-live="polite" aria-label="Queue kosong"><div class="lane-empty">Menunggu balapan dimulai</div></div>
+        <div class="output-box"><span>Urutan keluar:</span><strong id="queue-output">-</strong></div>
+      </article>
+    </section>
+
+    <section class="reflection panel" id="reflection" hidden aria-labelledby="reflection-title">
+      <p class="eyebrow">Refleksi singkat</p>
+      <h2 id="reflection-title">Kenapa urutan keduanya berbeda padahal inputnya sama?</h2>
+      <p>Tulis jawabanmu untuk bahan diskusi kelas.</p>
+      <textarea id="reflection-answer" rows="4" placeholder="Menurut saya, urutannya berbeda karena..." aria-label="Jawaban refleksi"></textarea>
+      <button class="game-button button-finish" id="finish-button" type="button">Selesai</button>
+      <p class="reflection-feedback" id="reflection-feedback" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer page-shell">Stack &amp; Queue Arena · Membandingkan LIFO dan FIFO</footer>
+</body>
+</html>
