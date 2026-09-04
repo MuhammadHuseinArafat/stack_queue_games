@@ -15,8 +15,8 @@
     },
     {
       operations: ['push merah', 'push biru', 'pop()', 'push hijau', 'pop()'],
-      answer: 'hijau, merah',
-      choices: ['merah, hijau', 'biru, merah', 'hijau, merah']
+      answer: 'merah',
+      choices: ['merah', 'biru', 'hijau']
     },
     {
       operations: ['push(1)', 'push(2)', 'pop()', 'push(3)', 'push(4)', 'pop()'],
